@@ -1,0 +1,37 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(go mod tidy)",
+      "Bash(go build ./cmd/api)",
+      "Bash(go get github.com/joho/godotenv)",
+      "Bash(chmod +x test-docker-setup.sh)",
+      "Bash(go get github.com/stretchr/testify/assert github.com/stretchr/testify/require)",
+      "Bash(go test -v -cover ./internal/auth/)",
+      "Bash(go test -v -run TestRegister/success ./internal/auth/)",
+      "Bash(go test -v -run TestRegister/email_already_exists ./internal/auth/)",
+      "Bash(mkdir -p backend)",
+      "Bash(mv cmd internal go.mod go.sum backend/)",
+      "Bash(mv .env .env.example backend/)",
+      "Bash(mv Makefile backend/)",
+      "Bash(mv migrations backend/)",
+      "Bash(go test ./internal/auth/)",
+      "Bash(mkdir -p frontend/{app/{dashboard,login,register,verify/[id],api},components/{ui,shared},lib,hooks,types})",
+      "Bash(mkdir -p frontend/app/{dashboard,login,register,verify,api} frontend/components/{ui,shared} frontend/{lib,hooks,types})",
+      "Bash(mkdir -p frontend/app/verify/[id])",
+      "Bash(mv docker-compose.yml docker-setup.sh test-docker-setup.sh backend/)",
+      "Bash(mv backend/frontend frontend_temp)",
+      "Bash(rm -rf frontend_temp)",
+      "Bash(mv test_register.sh backend/)",
+      "Bash(rm -rf internal/auth internal/user)",
+      "Bash(rm internal/infrastructure/datastore/user.go)",
+      "Bash(go test ./internal/usecase/)",
+      "Bash(npm install react-hook-form zod @hookform/resolvers)",
+      "Bash(mkdir -p /Users/kawatatakuya/app/go-test-product/frontend/hooks)",
+      "Bash(mkdir -p /Users/kawatatakuya/app/go-test-product/frontend/app/dashboard/school)",
+      "Bash(mkdir -p /Users/kawatatakuya/app/go-test-product/frontend/components/dashboard)",
+      "Bash(npm install sonner)",
+      "Bash(npm run build)"
+    ],
+    "deny": []
+  }
+}
