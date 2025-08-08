@@ -68,4 +68,14 @@ func SetupRoutes(e *echo.Echo, db *sqlx.DB) {
 	
 	// Public certificate verification (no authentication required)
 	api.GET("/certificates/:id", certificateHandler.GetCertificateByID)
+
+	// Student certificate routes (protected)
+	studentGroup := api.Group("/student")
+	studentGroup.Use(authMiddleware.Authenticate)
+	
+	// Student-only certificate endpoints
+	studentCertificateGroup := studentGroup.Group("/certificates")
+	studentCertificateGroup.Use(authMiddleware.RequireStudentRole())
+	studentCertificateGroup.GET("", certificateHandler.GetMyCertificates)
+	studentCertificateGroup.GET("/:id", certificateHandler.GetMyCertificateDetail)
 }

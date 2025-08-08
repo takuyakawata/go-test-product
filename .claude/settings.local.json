@@ -30,7 +30,10 @@
       "Bash(mkdir -p /Users/kawatatakuya/app/go-test-product/frontend/app/dashboard/school)",
       "Bash(mkdir -p /Users/kawatatakuya/app/go-test-product/frontend/components/dashboard)",
       "Bash(npm install sonner)",
-      "Bash(npm run build)"
+      "Bash(npm run build)",
+      "Bash(go build -o bin/api ./cmd/api)",
+      "Bash(chmod +x /Users/kawatatakuya/app/go-test-product/backend/test_student_certificates.sh)",
+      "Bash(go build ./internal/usecase/)"
     ],
     "deny": []
   }

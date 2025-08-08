@@ -36,6 +36,10 @@ test-register:
 test-certificates:
 	./test_certificates.sh
 
+# Test student certificate endpoints (requires running server)
+test-student-certificates:
+	./test_student_certificates.sh
+
 # Clean build artifacts
 clean:
 	rm -f bin/api coverage.out coverage.html
@@ -76,6 +80,8 @@ help:
 	@echo "  test-coverage-html - Generate HTML coverage report"
 	@echo "  test-auth          - Run auth package tests"
 	@echo "  test-register      - Run register tests specifically"
+	@echo "  test-certificates  - Test school certificate endpoints"
+	@echo "  test-student-certificates - Test student certificate endpoints"
 	@echo "  clean              - Clean build artifacts"
 	@echo "  docker-up          - Start PostgreSQL with Docker"
 	@echo "  docker-down        - Stop PostgreSQL Docker container"
